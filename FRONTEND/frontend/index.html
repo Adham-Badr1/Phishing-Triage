@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Phishing Triage</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts: Inter for UI, JetBrains Mono for Technical Data -->
+  <link href="css/fonts.css" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Application Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <!-- Accessibility skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar__brand">
+        <img src="assets/logo.svg" alt="Shield Logo" class="sidebar__brand-icon" width="24" height="24">
+        <span class="sidebar__brand-text">Phishing Triage</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="sidebar__section-label">Operations</div>
+        <a href="index.html" class="sidebar__link active" data-page="dashboard" data-tooltip="Dashboard">
+          <i class="bi bi-grid-1x2 sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Dashboard</span>
+        </a>
+        <a href="analyze.html" class="sidebar__link" data-page="analyze" data-tooltip="New Analysis">
+          <i class="bi bi-shield-plus sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">New Analysis</span>
+        </a>
+        <a href="history.html" class="sidebar__link" data-page="history" data-tooltip="History">
+          <i class="bi bi-clock-history sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">History</span>
+        </a>
+
+        <div class="sidebar__section-label">System</div>
+        <a href="settings.html" class="sidebar__link" data-page="settings" data-tooltip="Settings">
+          <i class="bi bi-gear sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          <span class="sidebar__collapse-label">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle-mobile" id="sidebar-toggle-mobile" type="button" aria-label="Open mobile menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <h1 class="topbar__title d-none d-md-block">SOC Forensics Overview</h1>
+
+      <div class="topbar__spacer"></div>
+
+      <!-- Quick Search -->
+      <div class="topbar__search">
+        <i class="bi bi-search topbar__search-icon" aria-hidden="true"></i>
+        <input type="search" class="topbar__search-input" id="global-search" placeholder="Search ID, sender, subject..." aria-label="Search past analyses">
+      </div>
+
+      <!-- API Health Indicator -->
+      <div class="topbar__actions">
+        <div class="api-status api-status--checking" id="api-status-indicator" title="Backend connectivity">
+          <span class="api-status__dot" id="api-status-dot"></span>
+          <span id="api-status-label">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <div class="main-content__inner">
+
+        <!-- Page Header -->
+        <section class="page-header">
+          <div>
+            <h2 class="page-header__title">Triage Operations Dashboard</h2>
+            <p class="page-header__subtitle">Real-time email telemetry, malicious verdict distribution, and threat velocity.</p>
+          </div>
+          <div class="page-header__actions">
+            <a href="analyze.html" class="btn btn-primary">
+              <i class="bi bi-cloud-arrow-up-fill me-1" aria-hidden="true"></i> Upload Email (.eml / .msg)
+            </a>
+          </div>
+        </section>
+
+        <!-- Container for Error Banners -->
+        <div id="dashboard-error-container"></div>
+
+        <!-- KPI Cards Grid -->
+        <section class="grid-4 mb-5" id="kpi-container" aria-label="Key Performance Indicators">
+          <!-- Skeletons initially rendered here -->
+          <div class="card p-4">
+            <div class="skeleton-line skeleton-title mb-3"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+          <div class="card p-4">
+            <div class="skeleton-line skeleton-title mb-3"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+          <div class="card p-4">
+            <div class="skeleton-line skeleton-title mb-3"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+          <div class="card p-4">
+            <div class="skeleton-line skeleton-title mb-3"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid-2 mb-5">
+          <!-- Donut: Verdict Distribution -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-header__title">
+                <i class="bi bi-pie-chart-fill" aria-hidden="true"></i> Verdict Distribution
+              </h3>
+              <span class="badge badge-auth--neutral">All Time</span>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center justify-content-center" style="min-height: 290px;">
+              <div id="verdict-chart-loading" class="w-100 p-4">
+                <div class="skeleton-line skeleton-title mb-3"></div>
+                <div class="skeleton-line mb-2"></div>
+                <div class="skeleton-line mb-2"></div>
+              </div>
+              <div class="w-100 d-none" id="verdict-chart-wrapper" style="max-height: 250px; position: relative;">
+                <canvas id="verdictDistributionChart" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Line: Analyses Over Time -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-header__title">
+                <i class="bi bi-graph-up" aria-hidden="true"></i> Analyses Trend (14 Days)
+              </h3>
+              <span class="badge badge-auth--neutral">Daily Volume</span>
+            </div>
+            <div class="card-body" style="min-height: 290px;">
+              <div id="trend-chart-loading" class="w-100 p-4">
+                <div class="skeleton-line skeleton-title mb-3"></div>
+                <div class="skeleton-line mb-2"></div>
+                <div class="skeleton-line mb-2"></div>
+              </div>
+              <div class="w-100 d-none" id="trend-chart-wrapper" style="max-height: 250px; position: relative;">
+                <canvas id="analysesOverTimeChart" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Analyses Table Card -->
+        <section class="card card--flush mb-5">
+          <div class="card-header">
+            <h3 class="card-header__title">
+              <i class="bi bi-list-check" aria-hidden="true"></i> Recent Forensic Analyses
+            </h3>
+            <div class="card-header__actions">
+              <a href="history.html" class="btn btn-sm btn-secondary">
+                View All History <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrapper" id="recent-analyses-container">
+            <div class="p-4" id="recent-analyses-loading">
+              <div class="skeleton-line skeleton-title mb-3"></div>
+              <div class="skeleton-line mb-2"></div>
+              <div class="skeleton-line mb-2"></div>
+              <div class="skeleton-line mb-2"></div>
+            </div>
+            <table class="table-dark-custom d-none" id="recent-analyses-table">
+              <thead>
+                <tr>
+                  <th scope="col">File Name</th>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Risk Score</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Analyzed</th>
+                  <th scope="col" class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-analyses-tbody">
+                <!-- Injected via dashboard.js safely -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

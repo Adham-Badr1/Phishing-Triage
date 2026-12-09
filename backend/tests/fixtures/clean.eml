@@ -1,0 +1,22 @@
+Received: from mx1.example.org (mx1.example.org [93.184.216.34]) by
+ mail.corp.test (Postfix) with ESMTPS id AA11; Tue, 17 Nov 2026 09:00:07 +0000
+Received: from smtp.example.org (smtp.example.org [10.1.1.5]) by
+ mx1.example.org (Postfix) with ESMTP id BB22; Tue, 17 Nov 2026 09:00:03 +0000
+Authentication-Results: mail.corp.test; spf=pass smtp.mailfrom=example.org;
+ dkim=pass header.d=example.org; dmarc=pass header.from=example.org
+Return-Path: <alice@example.org>
+From: Alice Smith <alice@example.org>
+To: bob@corp.test
+Subject: Meeting notes from Tuesday
+Date: Tue, 17 Nov 2026 09:00:00 +0000
+Message-ID: <clean-001@example.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Bob,
+
+The notes are in the team wiki: https://example.org/wiki/notes
+
+Thanks,
+Alice

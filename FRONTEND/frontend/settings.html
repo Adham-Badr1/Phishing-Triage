@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Phishing Triage</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="css/fonts.css" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar__brand">
+        <img src="assets/logo.svg" alt="Shield Logo" class="sidebar__brand-icon" width="24" height="24">
+        <span class="sidebar__brand-text">Phishing Triage</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="sidebar__section-label">Operations</div>
+        <a href="index.html" class="sidebar__link" data-page="dashboard" data-tooltip="Dashboard">
+          <i class="bi bi-grid-1x2 sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Dashboard</span>
+        </a>
+        <a href="analyze.html" class="sidebar__link" data-page="analyze" data-tooltip="New Analysis">
+          <i class="bi bi-shield-plus sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">New Analysis</span>
+        </a>
+        <a href="history.html" class="sidebar__link" data-page="history" data-tooltip="History">
+          <i class="bi bi-clock-history sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">History</span>
+        </a>
+
+        <div class="sidebar__section-label">System</div>
+        <a href="settings.html" class="sidebar__link active" data-page="settings" data-tooltip="Settings">
+          <i class="bi bi-gear sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          <span class="sidebar__collapse-label">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle-mobile" id="sidebar-toggle-mobile" type="button" aria-label="Open mobile menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <h1 class="topbar__title d-none d-md-block">Platform Configuration</h1>
+
+      <div class="topbar__spacer"></div>
+
+      <!-- Quick Search -->
+      <div class="topbar__search">
+        <i class="bi bi-search topbar__search-icon" aria-hidden="true"></i>
+        <input type="search" class="topbar__search-input" id="global-search" placeholder="Search ID, sender, subject..." aria-label="Search past analyses">
+      </div>
+
+      <!-- API Health Indicator -->
+      <div class="topbar__actions">
+        <div class="api-status api-status--checking" id="api-status-indicator" title="Backend connectivity">
+          <span class="api-status__dot" id="api-status-dot"></span>
+          <span id="api-status-label">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <div class="main-content__inner" style="max-width: 800px;">
+
+        <!-- Page Header -->
+        <section class="page-header">
+          <div>
+            <h2 class="page-header__title">Application Settings</h2>
+            <p class="page-header__subtitle">Manage backend endpoint connections, triage behavior, and display preferences.</p>
+          </div>
+        </section>
+
+        <!-- Settings Form Card -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <h3 class="card-header__title">
+              <i class="bi bi-sliders" aria-hidden="true"></i> Backend & Forensics Configuration
+            </h3>
+          </div>
+          <div class="card-body p-4">
+            <form id="settings-form">
+
+              <!-- API Base URL -->
+              <div class="mb-4">
+                <label for="api-base-url-input" class="form-label-custom">API Base Endpoint</label>
+                <input type="text" class="form-control-custom mono" id="api-base-url-input" placeholder="/api or http://127.0.0.1:8000/api">
+                <small class="text-sand-faint d-block mt-1">
+                  Base URL prefix used by the fetch client. Defaults to <code>/api</code>.
+                </small>
+              </div>
+
+              <!-- Defang URLs by Default -->
+              <div class="mb-4 pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <label class="form-label-custom mb-0" for="defang-toggle">Defang Extracted URLs by Default</label>
+                    <small class="text-sand-faint d-block">
+                      Replaces <code>http://</code> with <code>hxxp://</code> and <code>.</code> with <code>[.]</code> to prevent accidental clicks.
+                    </small>
+                  </div>
+                  <div class="form-check form-switch mb-0 ms-3">
+                    <input class="form-check-input" type="checkbox" id="defang-toggle" checked role="switch">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Theme Density -->
+              <div class="mb-4 pt-3 border-top">
+                <label class="form-label-custom mb-2">Display Density</label>
+                <div class="d-flex gap-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="theme-density" id="density-comfortable" value="comfortable" checked>
+                    <label class="form-check-label text-sm text-sand" for="density-comfortable">
+                      Comfortable (SOC Ops standard)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="theme-density" id="density-compact" value="compact">
+                    <label class="form-check-label text-sm text-sand" for="density-compact">
+                      Compact (Dense tables & tight padding)
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mock Mode Notice -->
+              <div class="mb-4 pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <label class="form-label-custom mb-0" for="mock-mode-toggle">Simulate Offline Threat-Intel (Mock Mode)</label>
+                    <small class="text-sand-faint d-block">
+                      When enabled in <code>js/config.js</code>, sample emails and simulated sandbox latency are returned locally.
+                    </small>
+                  </div>
+                  <div class="form-check form-switch mb-0 ms-3">
+                    <input class="form-check-input" type="checkbox" id="mock-mode-toggle" checked role="switch">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Buttons -->
+              <div class="pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <button type="button" class="btn btn-secondary" id="reset-defaults-btn">
+                  <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset to Defaults
+                </button>
+                <button type="submit" class="btn btn-primary" id="save-settings-btn">
+                  <i class="bi bi-check2 me-1" aria-hidden="true"></i> Save Preferences
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Deployment & Architecture Reference Card -->
+        <div class="card p-4">
+          <h4 class="card-header__title mb-2">
+            <i class="bi bi-server" aria-hidden="true"></i> Backend Integration Architecture
+          </h4>
+          <p class="text-sand-muted text-sm mb-3">
+            This frontend is completely modular, framework-free, and has zero build-time steps. All HTTP queries route through <code>js/api.js</code>:
+          </p>
+          <ul class="text-sand-muted text-sm ps-3 mb-0">
+            <li class="mb-1"><strong>Flask Integration:</strong> Set <code>static_folder='frontend'</code> in your Flask application.</li>
+            <li class="mb-1"><strong>FastAPI Integration:</strong> Mount with <code>StaticFiles(directory="frontend", html=True)</code>.</li>
+            <li><strong>Production Deployment:</strong> Flip <code>USE_MOCK = false</code> in <code>js/config.js</code>.</li>
+          </ul>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis History | Phishing Triage</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="css/fonts.css" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar__brand">
+        <img src="assets/logo.svg" alt="Shield Logo" class="sidebar__brand-icon" width="24" height="24">
+        <span class="sidebar__brand-text">Phishing Triage</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="sidebar__section-label">Operations</div>
+        <a href="index.html" class="sidebar__link" data-page="dashboard" data-tooltip="Dashboard">
+          <i class="bi bi-grid-1x2 sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Dashboard</span>
+        </a>
+        <a href="analyze.html" class="sidebar__link" data-page="analyze" data-tooltip="New Analysis">
+          <i class="bi bi-shield-plus sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">New Analysis</span>
+        </a>
+        <a href="history.html" class="sidebar__link active" data-page="history" data-tooltip="History">
+          <i class="bi bi-clock-history sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">History</span>
+        </a>
+
+        <div class="sidebar__section-label">System</div>
+        <a href="settings.html" class="sidebar__link" data-page="settings" data-tooltip="Settings">
+          <i class="bi bi-gear sidebar__link-icon" aria-hidden="true"></i>
+          <span class="sidebar__link-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          <span class="sidebar__collapse-label">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle-mobile" id="sidebar-toggle-mobile" type="button" aria-label="Open mobile menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <h1 class="topbar__title d-none d-md-block">Investigation Archive</h1>
+
+      <div class="topbar__spacer"></div>
+
+      <!-- Quick Search -->
+      <div class="topbar__search">
+        <i class="bi bi-search topbar__search-icon" aria-hidden="true"></i>
+        <input type="search" class="topbar__search-input" id="global-search" placeholder="Search ID, sender, subject..." aria-label="Search past analyses">
+      </div>
+
+      <!-- API Health Indicator -->
+      <div class="topbar__actions">
+        <div class="api-status api-status--checking" id="api-status-indicator" title="Backend connectivity">
+          <span class="api-status__dot" id="api-status-dot"></span>
+          <span id="api-status-label">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <div class="main-content__inner">
+
+        <!-- Page Header -->
+        <section class="page-header">
+          <div>
+            <h2 class="page-header__title">Forensic Analysis History</h2>
+            <p class="page-header__subtitle">Search, filter, and review historical email forensics cases and threat verdicts.</p>
+          </div>
+          <div class="page-header__actions">
+            <a href="analyze.html" class="btn btn-primary">
+              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> New Analysis
+            </a>
+          </div>
+        </section>
+
+        <!-- Error Banner Container -->
+        <div id="history-error-container"></div>
+
+        <!-- Filter & Search Toolbar Card -->
+        <div class="card p-3 mb-4">
+          <div class="row g-3 align-items-center">
+            <!-- Search Query Input -->
+            <div class="col-md-5">
+              <div class="search-input">
+                <i class="bi bi-search search-input__icon" aria-hidden="true"></i>
+                <input type="text" class="search-input__field" id="history-search-input" placeholder="Search filename, sender, subject..." aria-label="Filter investigations">
+              </div>
+            </div>
+
+            <!-- Verdict Filter Dropdown -->
+            <div class="col-sm-6 col-md-3">
+              <select class="form-control-custom form-select-custom" id="history-verdict-filter" aria-label="Filter by verdict">
+                <option value="">All Verdicts</option>
+                <option value="malicious">Malicious Only</option>
+                <option value="suspicious">Suspicious Only</option>
+                <option value="clean">Clean Only</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </div>
+
+            <!-- Page Size -->
+            <div class="col-sm-6 col-md-2">
+              <select class="form-control-custom form-select-custom" id="history-limit-select" aria-label="Items per page">
+                <option value="10">10 per page</option>
+                <option value="20" selected>20 per page</option>
+                <option value="50">50 per page</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters -->
+            <div class="col-md-2 text-md-end">
+              <button type="button" class="btn btn-secondary w-100" id="reset-filters-btn">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analyses Results Card -->
+        <div class="card card--flush mb-4">
+          <div class="card-header">
+            <span class="text-xs text-sand-muted fw-semibold" id="results-count-text">Loading investigations...</span>
+          </div>
+
+          <div class="table-responsive-wrapper" id="history-table-container">
+            <!-- Skeleton Loader -->
+            <div class="p-4" id="history-loading-skeleton">
+              <div class="skeleton-line skeleton-title mb-3"></div>
+              <div class="skeleton-line mb-2"></div>
+              <div class="skeleton-line mb-2"></div>
+              <div class="skeleton-line mb-2"></div>
+              <div class="skeleton-line mb-2"></div>
+            </div>
+
+            <!-- Main History Table -->
+            <table class="table-dark-custom d-none" id="history-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="cursor-pointer" data-sort="filename">
+                    File Name <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="cursor-pointer" data-sort="from">
+                    Sender <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="cursor-pointer" data-sort="subject">
+                    Subject <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="cursor-pointer" data-sort="score">
+                    Risk Score <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="cursor-pointer" data-sort="verdict">
+                    Verdict <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="cursor-pointer" data-sort="date">
+                    Analyzed <i class="bi bi-arrow-down-up text-xs text-sand-faint ms-1"></i>
+                  </th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <!-- Dynamically populated via history.js -->
+              </tbody>
+            </table>
+
+            <!-- Empty State Container -->
+            <div id="history-empty-state" class="d-none"></div>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <span class="text-xs text-sand-faint" id="pagination-info">Page 1 of 1</span>
+            <ul class="pagination-custom" id="pagination-controls">
+              <!-- Dynamically populated page buttons -->
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/history.js"></script>
+</body>
+</html>

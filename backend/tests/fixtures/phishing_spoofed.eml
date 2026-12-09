@@ -1,0 +1,41 @@
+Received: from mail.mx-corp.test (mail.mx-corp.test [198.18.0.9]) by
+ gateway.corp.test with ESMTP id CC33; Wed, 18 Nov 2026 03:15:40 +0000
+Received: from [45.9.148.12] (unknown [45.9.148.12]) by mail.mx-corp.test with
+ SMTP id DD44; Wed, 18 Nov 2026 03:15:12 +0000
+Authentication-Results: gateway.corp.test; spf=fail
+ smtp.mailfrom=mailer.badhost.test; dkim=none; dmarc=fail
+ header.from=gmail.com
+Return-Path: <bounce@mailer.badhost.test>
+From: "PayPal Security Team" <paypal.support.9921@gmail.com>
+Reply-To: recovery@paypa1-secure-login.xyz
+To: victim@corp.test
+Subject: URGENT: Your account has been suspended - action required
+Date: Wed, 18 Nov 2026 03:15:00 +0000
+Message-ID: <phish-001@badhost.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8991752796542747473=="
+
+--===============8991752796542747473==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear customer,
+
+We detected unusual activity on your account. Your account will be suspended =
+within 24 hours.
+Please verify your account and confirm your password: hxxp://paypa1-secure-lo=
+gin[.]xyz/verify
+
+--===============8991752796542747473==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear customer,</p><p>We detected <b>unusual activity</b>. <a h=
+ref=3D'http://paypa1-secure-login.xyz/verify?id=3D77'>https://www.paypal.com/=
+security</a></p><form action=3D'http://185.220.101.77/collect.php' method=3D'=
+post'><input name=3D'password'></form><p>Your account will be suspended withi=
+n 24 hours. Please verify your account.</p></body></html>
+
+--===============8991752796542747473==--

@@ -1,0 +1,29 @@
+Received: from relay.example.net (relay.example.net [93.184.216.40]) by
+ mail.corp.test with ESMTP id EE55; Thu, 19 Nov 2026 10:00:09 +0000
+Authentication-Results: mail.corp.test; spf=pass smtp.mailfrom=example.net;
+ dkim=pass header.d=example.net; dmarc=pass header.from=example.net
+Return-Path: <accounts@example.net>
+From: Accounts <accounts@example.net>
+To: bob@corp.test
+Subject: Invoice 2026-11-0042
+Date: Thu, 19 Nov 2026 10:00:00 +0000
+Message-ID: <att-001@example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5264098401948397958=="
+
+--===============5264098401948397958==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please find the invoice attached.
+
+--===============5264098401948397958==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+MIME-Version: 1.0
+
+WDVPIVAlQEFQWzRcUFpYNTQoUF4pN0NDKTd9JEVJQ0FSLVNUQU5EQVJELUFOVElWSVJVUy1URVNU
+LUZJTEUhJEgrSCo=
+
+--===============5264098401948397958==--
